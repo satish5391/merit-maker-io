@@ -842,7 +842,7 @@ function TestPage() {
             Question {current - getSectionStartIndex(currentSection) + 1} of{" "}
             {activeSectionQuestions.length}
           </p>
-          <h2 className="mt-2 text-base font-medium md:text-lg whitespace-pre-line">{q.body}</h2>
+          <h2 className="mt-2 text-base font-normal leading-relaxed text-gray-800 md:text-lg whitespace-pre-line">{q.body}</h2>
           {q.diagram_url && (
             <img
               src={q.diagram_url}
