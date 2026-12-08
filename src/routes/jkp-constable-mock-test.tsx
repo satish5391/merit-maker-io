@@ -167,6 +167,48 @@ function JkpConstableMockTestPage() {
       </section>
 
       <section className="bg-slate-100 text-slate-800">
+        <div className="mx-auto max-w-6xl px-6 py-14 sm:px-8 lg:px-10 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">
+              Complete your preparation
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold">
+              Complete JKP Constable 2026 Preparation Guides
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <a
+              href="/jkp-constable-syllabus"
+              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            >
+              Detailed 2026 Syllabus &amp; Topic Checklist
+              <span className="mt-3 block text-sm font-semibold text-cyan-700">
+                Review every subject and track your progress.
+              </span>
+            </a>
+            <a
+              href="/jkp-constable-physical-test-cutoff"
+              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            >
+              PET/PST Physical Rules &amp; Previous Cutoffs
+              <span className="mt-3 block text-sm font-semibold text-cyan-700">
+                Check physical standards and past cutoff details.
+              </span>
+            </a>
+            <a
+              href="/jkp-constable-previous-year-questions"
+              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            >
+              Previous Year Questions &amp; Solved MCQs
+              <span className="mt-3 block text-sm font-semibold text-cyan-700">
+                Practise subject-wise questions with explanations.
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-100 text-slate-800">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:py-20">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">FAQs</p>
           <h2 className="mt-3 font-display text-3xl font-bold">Frequently asked questions</h2>

@@ -17,6 +17,9 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FreeJkssbMockTestsRouteImport } from './routes/free-jkssb-mock-tests'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as JkpConstableMockTestRouteImport } from './routes/jkp-constable-mock-test'
+import { Route as JkpConstablePhysicalTestCutoffRouteImport } from './routes/jkp-constable-physical-test-cutoff'
+import { Route as JkpConstablePreviousYearQuestionsRouteImport } from './routes/jkp-constable-previous-year-questions'
+import { Route as JkpConstableSyllabusRouteImport } from './routes/jkp-constable-syllabus'
 import { Route as JkssbFaaMockTestRouteImport } from './routes/jkssb-faa-mock-test'
 import { Route as JkssbFemaleSupervisorMockTestRouteImport } from './routes/jkssb-female-supervisor-mock-test'
 import { Route as JkssbJkpsiMockTestRouteImport } from './routes/jkssb-jkpsi-mock-test'
@@ -72,6 +75,23 @@ const HistoryRoute = HistoryRouteImport.update({
 const JkpConstableMockTestRoute = JkpConstableMockTestRouteImport.update({
   id: '/jkp-constable-mock-test',
   path: '/jkp-constable-mock-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JkpConstablePhysicalTestCutoffRoute =
+  JkpConstablePhysicalTestCutoffRouteImport.update({
+    id: '/jkp-constable-physical-test-cutoff',
+    path: '/jkp-constable-physical-test-cutoff',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkpConstablePreviousYearQuestionsRoute =
+  JkpConstablePreviousYearQuestionsRouteImport.update({
+    id: '/jkp-constable-previous-year-questions',
+    path: '/jkp-constable-previous-year-questions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkpConstableSyllabusRoute = JkpConstableSyllabusRouteImport.update({
+  id: '/jkp-constable-syllabus',
+  path: '/jkp-constable-syllabus',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JkssbFaaMockTestRoute = JkssbFaaMockTestRouteImport.update({
@@ -167,6 +187,9 @@ export interface FileRoutesByFullPath {
   '/free-jkssb-mock-tests': typeof FreeJkssbMockTestsRoute
   '/history': typeof HistoryRoute
   '/jkp-constable-mock-test': typeof JkpConstableMockTestRoute
+  '/jkp-constable-physical-test-cutoff': typeof JkpConstablePhysicalTestCutoffRoute
+  '/jkp-constable-previous-year-questions': typeof JkpConstablePreviousYearQuestionsRoute
+  '/jkp-constable-syllabus': typeof JkpConstableSyllabusRoute
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
@@ -193,6 +216,9 @@ export interface FileRoutesByTo {
   '/free-jkssb-mock-tests': typeof FreeJkssbMockTestsRoute
   '/history': typeof HistoryRoute
   '/jkp-constable-mock-test': typeof JkpConstableMockTestRoute
+  '/jkp-constable-physical-test-cutoff': typeof JkpConstablePhysicalTestCutoffRoute
+  '/jkp-constable-previous-year-questions': typeof JkpConstablePreviousYearQuestionsRoute
+  '/jkp-constable-syllabus': typeof JkpConstableSyllabusRoute
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
@@ -220,6 +246,9 @@ export interface FileRoutesById {
   '/free-jkssb-mock-tests': typeof FreeJkssbMockTestsRoute
   '/history': typeof HistoryRoute
   '/jkp-constable-mock-test': typeof JkpConstableMockTestRoute
+  '/jkp-constable-physical-test-cutoff': typeof JkpConstablePhysicalTestCutoffRoute
+  '/jkp-constable-previous-year-questions': typeof JkpConstablePreviousYearQuestionsRoute
+  '/jkp-constable-syllabus': typeof JkpConstableSyllabusRoute
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
@@ -248,6 +277,9 @@ export interface FileRouteTypes {
     | '/free-jkssb-mock-tests'
     | '/history'
     | '/jkp-constable-mock-test'
+    | '/jkp-constable-physical-test-cutoff'
+    | '/jkp-constable-previous-year-questions'
+    | '/jkp-constable-syllabus'
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
@@ -274,6 +306,9 @@ export interface FileRouteTypes {
     | '/free-jkssb-mock-tests'
     | '/history'
     | '/jkp-constable-mock-test'
+    | '/jkp-constable-physical-test-cutoff'
+    | '/jkp-constable-previous-year-questions'
+    | '/jkp-constable-syllabus'
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
@@ -300,6 +335,9 @@ export interface FileRouteTypes {
     | '/free-jkssb-mock-tests'
     | '/history'
     | '/jkp-constable-mock-test'
+    | '/jkp-constable-physical-test-cutoff'
+    | '/jkp-constable-previous-year-questions'
+    | '/jkp-constable-syllabus'
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
@@ -327,6 +365,9 @@ export interface RootRouteChildren {
   FreeJkssbMockTestsRoute: typeof FreeJkssbMockTestsRoute
   HistoryRoute: typeof HistoryRoute
   JkpConstableMockTestRoute: typeof JkpConstableMockTestRoute
+  JkpConstablePhysicalTestCutoffRoute: typeof JkpConstablePhysicalTestCutoffRoute
+  JkpConstablePreviousYearQuestionsRoute: typeof JkpConstablePreviousYearQuestionsRoute
+  JkpConstableSyllabusRoute: typeof JkpConstableSyllabusRoute
   JkssbFaaMockTestRoute: typeof JkssbFaaMockTestRoute
   JkssbFemaleSupervisorMockTestRoute: typeof JkssbFemaleSupervisorMockTestRoute
   JkssbJkpsiMockTestRoute: typeof JkssbJkpsiMockTestRoute
@@ -401,6 +442,27 @@ declare module '@tanstack/react-router' {
       path: '/jkp-constable-mock-test'
       fullPath: '/jkp-constable-mock-test'
       preLoaderRoute: typeof JkpConstableMockTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkp-constable-physical-test-cutoff': {
+      id: '/jkp-constable-physical-test-cutoff'
+      path: '/jkp-constable-physical-test-cutoff'
+      fullPath: '/jkp-constable-physical-test-cutoff'
+      preLoaderRoute: typeof JkpConstablePhysicalTestCutoffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkp-constable-previous-year-questions': {
+      id: '/jkp-constable-previous-year-questions'
+      path: '/jkp-constable-previous-year-questions'
+      fullPath: '/jkp-constable-previous-year-questions'
+      preLoaderRoute: typeof JkpConstablePreviousYearQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkp-constable-syllabus': {
+      id: '/jkp-constable-syllabus'
+      path: '/jkp-constable-syllabus'
+      fullPath: '/jkp-constable-syllabus'
+      preLoaderRoute: typeof JkpConstableSyllabusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jkssb-faa-mock-test': {
@@ -527,6 +589,10 @@ const rootRouteChildren: RootRouteChildren = {
   FreeJkssbMockTestsRoute: FreeJkssbMockTestsRoute,
   HistoryRoute: HistoryRoute,
   JkpConstableMockTestRoute: JkpConstableMockTestRoute,
+  JkpConstablePhysicalTestCutoffRoute: JkpConstablePhysicalTestCutoffRoute,
+  JkpConstablePreviousYearQuestionsRoute:
+    JkpConstablePreviousYearQuestionsRoute,
+  JkpConstableSyllabusRoute: JkpConstableSyllabusRoute,
   JkssbFaaMockTestRoute: JkssbFaaMockTestRoute,
   JkssbFemaleSupervisorMockTestRoute: JkssbFemaleSupervisorMockTestRoute,
   JkssbJkpsiMockTestRoute: JkssbJkpsiMockTestRoute,
