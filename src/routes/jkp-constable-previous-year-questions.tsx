@@ -97,19 +97,38 @@ export const Route = createFileRoute("/jkp-constable-previous-year-questions")({
 
 function JkpConstablePreviousYearQuestionsPage() {
   const [activeSubject, setActiveSubject] = useState<SubjectFilter>("All");
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [revealedExplanations, setRevealedExplanations] = useState<Record<number, boolean>>({});
   const visibleQuestions =
     activeSubject === "All"
       ? questions
       : questions.filter((question) => question.subject === activeSubject);
-  const answeredCount = Object.keys(selectedAnswers).length;
-  const correctCount = questions.reduce(
-    (score, question) => score + (selectedAnswers[question.id] === question.correctIndex ? 1 : 0),
+  const answeredQuestions = questions.filter(
+    (question) =>
+      getCorrectIndex(question) !== undefined &&
+      isValidOptionIndex(selectedAnswers[question.id], question.options),
+  );
+  const answeredCount = answeredQuestions.length;
+  const correctCount = answeredQuestions.reduce(
+    (score, question) =>
+      score + (selectedAnswers[question.id] === getCorrectIndex(question) ? 1 : 0),
     0,
   );
 
-  const answerQuestion = (questionId: string, optionIndex: number) => {
-    setSelectedAnswers((current) => ({ ...current, [questionId]: optionIndex }));
+  const answerQuestion = (question: PyqQuestion, optionIndex: number) => {
+    if (!isValidOptionIndex(optionIndex, question.options)) return;
+    setSelectedAnswers((current) => ({ ...current, [question.id]: optionIndex }));
+  };
+
+  const toggleExplanation = (questionId: number) => {
+    setRevealedExplanations((current) => ({
+      ...current,
+      [questionId]: current[questionId] !== true,
+    }));
+  };
+
+  const revealExplanation = (questionId: number) => {
+    setRevealedExplanations((current) => ({ ...current, [questionId]: true }));
   };
 
   return (
@@ -207,7 +226,10 @@ function JkpConstablePreviousYearQuestionsPage() {
                 <QuestionCard
                   question={question}
                   selectedAnswer={selectedAnswers[question.id]}
+                  explanationOpen={revealedExplanations[question.id] === true}
                   onAnswer={answerQuestion}
+                  onRevealExplanation={revealExplanation}
+                  onToggleExplanation={toggleExplanation}
                   number={questions.indexOf(question) + 1}
                 />
                 {(index + 1) % 25 === 0 && <ConversionBanner />}
@@ -284,16 +306,24 @@ function JkpConstablePreviousYearQuestionsPage() {
 function QuestionCard({
   question,
   selectedAnswer,
+  explanationOpen,
   onAnswer,
+  onRevealExplanation,
+  onToggleExplanation,
   number,
 }: {
   question: PyqQuestion;
   selectedAnswer: number | undefined;
-  onAnswer: (questionId: string, optionIndex: number) => void;
+  explanationOpen: boolean;
+  onAnswer: (question: PyqQuestion, optionIndex: number) => void;
+  onRevealExplanation: (questionId: number) => void;
+  onToggleExplanation: (questionId: number) => void;
   number: number;
 }) {
-  const [explanationOpen, setExplanationOpen] = useState(false);
-  const revealCorrectAnswer = selectedAnswer !== undefined || explanationOpen;
+  const options: readonly string[] = Array.isArray(question.options) ? question.options : [];
+  const correctIndex = getCorrectIndex(question);
+  const hasSelectedAnswer = isValidOptionIndex(selectedAnswer, options);
+  const revealCorrectAnswer = hasSelectedAnswer || explanationOpen;
 
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -309,9 +339,9 @@ function QuestionCard({
         {question.question}
       </h3>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        {question.options.map((option, index) => {
-          const isSelected = selectedAnswer === index;
-          const isCorrect = question.correctIndex === index;
+        {options.map((option, index) => {
+          const isSelected = hasSelectedAnswer && selectedAnswer === index;
+          const isCorrect = correctIndex === index;
           const isRevealedCorrect = revealCorrectAnswer && isCorrect;
           const optionStyle = isSelected
             ? isCorrect
@@ -327,8 +357,8 @@ function QuestionCard({
               type="button"
               aria-pressed={isSelected}
               onClick={() => {
-                onAnswer(question.id, index);
-                setExplanationOpen(true);
+                onAnswer(question, index);
+                onRevealExplanation(question.id);
               }}
               className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition focus:outline-none focus:ring-2 focus:ring-cyan-300 ${optionStyle}`}
             >
@@ -346,7 +376,7 @@ function QuestionCard({
       <button
         type="button"
         aria-expanded={explanationOpen}
-        onClick={() => setExplanationOpen((open) => !open)}
+        onClick={() => onToggleExplanation(question.id)}
         className="mt-4 inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-cyan-800 transition hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
       >
         {explanationOpen ? "Hide Explanation" : "Show Explanation"}
@@ -356,19 +386,42 @@ function QuestionCard({
       </button>
       {explanationOpen && (
         <div className="mt-3 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4 text-sm leading-6 text-slate-700">
-          <p className="font-bold text-emerald-900">
-            Answer: {String.fromCharCode(65 + question.correctIndex)}.{" "}
-            {question.options[question.correctIndex]}
-          </p>
-          {question.explanation.map((line) => (
-            <p key={line} className="mt-1">
-              {line}
+          {correctIndex === undefined ? (
+            <p className="font-bold text-emerald-900">Correct answer unavailable.</p>
+          ) : (
+            <p className="font-bold text-emerald-900">
+              Answer: {String.fromCharCode(65 + correctIndex)}.{" "}
+              {options[correctIndex] ?? "Answer unavailable"}
             </p>
-          ))}
+          )}
+          <p className="mt-1">
+            {typeof question.explanation === "string" && question.explanation.trim()
+              ? question.explanation
+              : "Explanation unavailable."}
+          </p>
         </div>
       )}
     </article>
   );
+}
+
+function isValidOptionIndex(
+  index: number | undefined,
+  options: readonly string[] | undefined,
+): index is number {
+  return (
+    typeof index === "number" &&
+    Number.isInteger(index) &&
+    Array.isArray(options) &&
+    index >= 0 &&
+    index < options.length
+  );
+}
+
+function getCorrectIndex(question: PyqQuestion): number | undefined {
+  return isValidOptionIndex(question.correctIndex, question.options)
+    ? question.correctIndex
+    : undefined;
 }
 
 function ConversionBanner() {
