@@ -23,6 +23,9 @@ import { Route as JkpConstableSyllabusRouteImport } from './routes/jkp-constable
 import { Route as JkssbFaaMockTestRouteImport } from './routes/jkssb-faa-mock-test'
 import { Route as JkssbFemaleSupervisorMockTestRouteImport } from './routes/jkssb-female-supervisor-mock-test'
 import { Route as JkssbJkpsiMockTestRouteImport } from './routes/jkssb-jkpsi-mock-test'
+import { Route as JkssbJkpsiPhysicalTestCutoffRouteImport } from './routes/jkssb-jkpsi-physical-test-cutoff'
+import { Route as JkssbJkpsiPreviousYearQuestionsRouteImport } from './routes/jkssb-jkpsi-previous-year-questions'
+import { Route as JkssbJkpsiSyllabusRouteImport } from './routes/jkssb-jkpsi-syllabus'
 import { Route as JkssbJuniorAssistantMockTestRouteImport } from './routes/jkssb-junior-assistant-mock-test'
 import { Route as JkssbMtsClassIvCutoffEligibilityRouteImport } from './routes/jkssb-mts-class-iv-cutoff-eligibility'
 import { Route as JkssbMtsClassIvMockTestRouteImport } from './routes/jkssb-mts-class-iv-mock-test'
@@ -112,6 +115,23 @@ const JkssbFemaleSupervisorMockTestRoute =
 const JkssbJkpsiMockTestRoute = JkssbJkpsiMockTestRouteImport.update({
   id: '/jkssb-jkpsi-mock-test',
   path: '/jkssb-jkpsi-mock-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JkssbJkpsiPhysicalTestCutoffRoute =
+  JkssbJkpsiPhysicalTestCutoffRouteImport.update({
+    id: '/jkssb-jkpsi-physical-test-cutoff',
+    path: '/jkssb-jkpsi-physical-test-cutoff',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkssbJkpsiPreviousYearQuestionsRoute =
+  JkssbJkpsiPreviousYearQuestionsRouteImport.update({
+    id: '/jkssb-jkpsi-previous-year-questions',
+    path: '/jkssb-jkpsi-previous-year-questions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkssbJkpsiSyllabusRoute = JkssbJkpsiSyllabusRouteImport.update({
+  id: '/jkssb-jkpsi-syllabus',
+  path: '/jkssb-jkpsi-syllabus',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JkssbJuniorAssistantMockTestRoute =
@@ -219,6 +239,9 @@ export interface FileRoutesByFullPath {
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
+  '/jkssb-jkpsi-physical-test-cutoff': typeof JkssbJkpsiPhysicalTestCutoffRoute
+  '/jkssb-jkpsi-previous-year-questions': typeof JkssbJkpsiPreviousYearQuestionsRoute
+  '/jkssb-jkpsi-syllabus': typeof JkssbJkpsiSyllabusRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
   '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
   '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
@@ -252,6 +275,9 @@ export interface FileRoutesByTo {
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
+  '/jkssb-jkpsi-physical-test-cutoff': typeof JkssbJkpsiPhysicalTestCutoffRoute
+  '/jkssb-jkpsi-previous-year-questions': typeof JkssbJkpsiPreviousYearQuestionsRoute
+  '/jkssb-jkpsi-syllabus': typeof JkssbJkpsiSyllabusRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
   '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
   '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
@@ -286,6 +312,9 @@ export interface FileRoutesById {
   '/jkssb-faa-mock-test': typeof JkssbFaaMockTestRoute
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
+  '/jkssb-jkpsi-physical-test-cutoff': typeof JkssbJkpsiPhysicalTestCutoffRoute
+  '/jkssb-jkpsi-previous-year-questions': typeof JkssbJkpsiPreviousYearQuestionsRoute
+  '/jkssb-jkpsi-syllabus': typeof JkssbJkpsiSyllabusRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
   '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
   '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
@@ -321,6 +350,9 @@ export interface FileRouteTypes {
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
+    | '/jkssb-jkpsi-physical-test-cutoff'
+    | '/jkssb-jkpsi-previous-year-questions'
+    | '/jkssb-jkpsi-syllabus'
     | '/jkssb-junior-assistant-mock-test'
     | '/jkssb-mts-class-iv-cutoff-eligibility'
     | '/jkssb-mts-class-iv-mock-test'
@@ -354,6 +386,9 @@ export interface FileRouteTypes {
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
+    | '/jkssb-jkpsi-physical-test-cutoff'
+    | '/jkssb-jkpsi-previous-year-questions'
+    | '/jkssb-jkpsi-syllabus'
     | '/jkssb-junior-assistant-mock-test'
     | '/jkssb-mts-class-iv-cutoff-eligibility'
     | '/jkssb-mts-class-iv-mock-test'
@@ -387,6 +422,9 @@ export interface FileRouteTypes {
     | '/jkssb-faa-mock-test'
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
+    | '/jkssb-jkpsi-physical-test-cutoff'
+    | '/jkssb-jkpsi-previous-year-questions'
+    | '/jkssb-jkpsi-syllabus'
     | '/jkssb-junior-assistant-mock-test'
     | '/jkssb-mts-class-iv-cutoff-eligibility'
     | '/jkssb-mts-class-iv-mock-test'
@@ -421,6 +459,9 @@ export interface RootRouteChildren {
   JkssbFaaMockTestRoute: typeof JkssbFaaMockTestRoute
   JkssbFemaleSupervisorMockTestRoute: typeof JkssbFemaleSupervisorMockTestRoute
   JkssbJkpsiMockTestRoute: typeof JkssbJkpsiMockTestRoute
+  JkssbJkpsiPhysicalTestCutoffRoute: typeof JkssbJkpsiPhysicalTestCutoffRoute
+  JkssbJkpsiPreviousYearQuestionsRoute: typeof JkssbJkpsiPreviousYearQuestionsRoute
+  JkssbJkpsiSyllabusRoute: typeof JkssbJkpsiSyllabusRoute
   JkssbJuniorAssistantMockTestRoute: typeof JkssbJuniorAssistantMockTestRoute
   JkssbMtsClassIvCutoffEligibilityRoute: typeof JkssbMtsClassIvCutoffEligibilityRoute
   JkssbMtsClassIvMockTestRoute: typeof JkssbMtsClassIvMockTestRoute
@@ -538,6 +579,27 @@ declare module '@tanstack/react-router' {
       path: '/jkssb-jkpsi-mock-test'
       fullPath: '/jkssb-jkpsi-mock-test'
       preLoaderRoute: typeof JkssbJkpsiMockTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-jkpsi-physical-test-cutoff': {
+      id: '/jkssb-jkpsi-physical-test-cutoff'
+      path: '/jkssb-jkpsi-physical-test-cutoff'
+      fullPath: '/jkssb-jkpsi-physical-test-cutoff'
+      preLoaderRoute: typeof JkssbJkpsiPhysicalTestCutoffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-jkpsi-previous-year-questions': {
+      id: '/jkssb-jkpsi-previous-year-questions'
+      path: '/jkssb-jkpsi-previous-year-questions'
+      fullPath: '/jkssb-jkpsi-previous-year-questions'
+      preLoaderRoute: typeof JkssbJkpsiPreviousYearQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-jkpsi-syllabus': {
+      id: '/jkssb-jkpsi-syllabus'
+      path: '/jkssb-jkpsi-syllabus'
+      fullPath: '/jkssb-jkpsi-syllabus'
+      preLoaderRoute: typeof JkssbJkpsiSyllabusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jkssb-junior-assistant-mock-test': {
@@ -678,6 +740,9 @@ const rootRouteChildren: RootRouteChildren = {
   JkssbFaaMockTestRoute: JkssbFaaMockTestRoute,
   JkssbFemaleSupervisorMockTestRoute: JkssbFemaleSupervisorMockTestRoute,
   JkssbJkpsiMockTestRoute: JkssbJkpsiMockTestRoute,
+  JkssbJkpsiPhysicalTestCutoffRoute: JkssbJkpsiPhysicalTestCutoffRoute,
+  JkssbJkpsiPreviousYearQuestionsRoute: JkssbJkpsiPreviousYearQuestionsRoute,
+  JkssbJkpsiSyllabusRoute: JkssbJkpsiSyllabusRoute,
   JkssbJuniorAssistantMockTestRoute: JkssbJuniorAssistantMockTestRoute,
   JkssbMtsClassIvCutoffEligibilityRoute: JkssbMtsClassIvCutoffEligibilityRoute,
   JkssbMtsClassIvMockTestRoute: JkssbMtsClassIvMockTestRoute,
