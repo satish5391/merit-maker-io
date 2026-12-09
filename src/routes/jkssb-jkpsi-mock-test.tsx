@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
@@ -169,6 +169,53 @@ function JkssbJkpsiMockTestPage() {
               title="Live State-Wide Rank"
               text="See if your score qualifies against thousands of other SI candidates in J&K."
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-950">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
+            Complete your preparation
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold">
+            Complete JKSSB Sub-Inspector (JKPSI) Guides
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                title: "JKPSI Syllabus 2026 & Checklist",
+                description:
+                  "All 6 subjects covering the 200-mark written syllabus with a section-wise interactive progress tracker.",
+                to: "/jkssb-jkpsi-syllabus",
+              },
+              {
+                title: "PET/PST Standards & Cutoffs",
+                description:
+                  "Male & female physical endurance rules and 8-category cutoff ranges modeled on 669 posts & 6x shortlisting.",
+                to: "/jkssb-jkpsi-physical-test-cutoff",
+              },
+              {
+                title: "29 Nov 2026 Solved Paper & PYQs",
+                description:
+                  "Practice the official 29 Nov 2026 Set-D solved paper (100 Qs) plus 100 extra practice MCQs with +2 / -0.50 scoring.",
+                to: "/jkssb-jkpsi-previous-year-questions",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.to}
+                to={guide.to}
+                className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 font-display text-lg font-bold text-white shadow-sm transition hover:border-cyan-300/50 hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-cyan-300"
+              >
+                {guide.title}
+                <span className="mt-3 block text-sm font-semibold leading-6 text-slate-300">
+                  {guide.description}
+                </span>
+                <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                  Explore guide <ArrowRight className="size-4" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

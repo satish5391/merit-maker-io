@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight, BarChart3, Clock3, FileWarning, MonitorCheck, Users } from "lucide-react";
 
@@ -166,10 +166,10 @@ function JkpConstableMockTestPage() {
         </div>
       </section>
 
-      <section className="bg-slate-100 text-slate-800">
-        <div className="mx-auto max-w-6xl px-6 py-14 sm:px-8 lg:px-10 lg:py-16">
+      <section className="bg-slate-950 text-white">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
               Complete your preparation
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold">
@@ -177,33 +177,45 @@ function JkpConstableMockTestPage() {
             </h2>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <a
-              href="/jkp-constable-syllabus"
-              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            <Link
+              to="/jkp-constable-syllabus"
+              className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 font-display text-lg font-bold text-white shadow-sm transition hover:border-cyan-300/50 hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-cyan-300"
             >
-              Detailed 2026 Syllabus &amp; Topic Checklist
-              <span className="mt-3 block text-sm font-semibold text-cyan-700">
-                Review every subject and track your progress.
+              JKP Constable Syllabus 2026
+              <span className="mt-3 block text-sm font-semibold leading-6 text-slate-300">
+                Complete 100-mark syllabus across GK, Reasoning &amp; Numerical Ability with an
+                interactive topic checklist.
               </span>
-            </a>
-            <a
-              href="/jkp-constable-physical-test-cutoff"
-              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+              <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                Explore guide <ArrowRight className="size-4" />
+              </span>
+            </Link>
+            <Link
+              to="/jkp-constable-physical-test-cutoff"
+              className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 font-display text-lg font-bold text-white shadow-sm transition hover:border-cyan-300/50 hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-cyan-300"
             >
-              PET/PST Physical Rules &amp; Previous Cutoffs
-              <span className="mt-3 block text-sm font-semibold text-cyan-700">
-                Check physical standards and past cutoff details.
+              Physical Test (PST/PET) &amp; Cutoffs
+              <span className="mt-3 block text-sm font-semibold leading-6 text-slate-300">
+                Check male &amp; female height, chest, 1600m race, push-ups rules, and 8-category
+                expected cutoffs.
               </span>
-            </a>
-            <a
-              href="/jkp-constable-previous-year-questions"
-              className="rounded-2xl border border-slate-200 bg-white p-6 font-display text-lg font-bold text-slate-900 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+              <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                Explore guide <ArrowRight className="size-4" />
+              </span>
+            </Link>
+            <Link
+              to="/jkp-constable-previous-year-questions"
+              className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 font-display text-lg font-bold text-white shadow-sm transition hover:border-cyan-300/50 hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-cyan-300"
             >
-              Previous Year Questions &amp; Solved MCQs
-              <span className="mt-3 block text-sm font-semibold text-cyan-700">
-                Practise subject-wise questions with explanations.
+              2024 Solved Question Paper (100 MCQs)
+              <span className="mt-3 block text-sm font-semibold leading-6 text-slate-300">
+                Attempt the full 100-question JKP Constable Set-A solved PYQ paper with live -0.25
+                negative marking.
               </span>
-            </a>
+              <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                Explore guide <ArrowRight className="size-4" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

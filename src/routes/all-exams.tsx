@@ -21,7 +21,15 @@ const examCategories = [
     description: "Focused practice for Jammu and Kashmir Services Selection Board exams.",
     icon: BookOpenCheck,
     links: [
-      { label: "JKSSB JKPSI Mock Test", to: "/jkssb-jkpsi-mock-test" },
+      {
+        label: "JKSSB JKPSI Mock Test",
+        to: "/jkssb-jkpsi-mock-test",
+        guides: [
+          { label: "Syllabus", to: "/jkssb-jkpsi-syllabus" },
+          { label: "Physical & Cutoff", to: "/jkssb-jkpsi-physical-test-cutoff" },
+          { label: "2026 Solved PYQs", to: "/jkssb-jkpsi-previous-year-questions" },
+        ],
+      },
       {
         label: "JKSSB MTS & Class-IV Mock Test",
         to: "/jkssb-mts-class-iv-mock-test",
