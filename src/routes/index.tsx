@@ -1095,6 +1095,20 @@ function Home() {
         <main className="flex-1 min-w-0 h-full overflow-y-auto bg-[#f8fafc] p-4 md:p-8">
           {activeView === "home" ? (
             <section className="space-y-8">
+              <Link
+                to="/jkssb-mts-class-iv-mock-test"
+                className="block rounded-2xl border border-cyan-200 bg-gradient-to-r from-slate-950 to-slate-800 p-5 text-white shadow-sm transition hover:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              >
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+                  JKSSB 2026
+                </span>
+                <span className="mt-2 block font-display text-xl font-bold">
+                  JKSSB MTS &amp; Class-IV Free Mock Test Series
+                </span>
+                <span className="mt-1 block text-sm text-slate-300">
+                  Practise the 100-mark exam pattern and review your performance.
+                </span>
+              </Link>
               <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_270px]">
                 <HeroCarousel ads={advertisements} />
                 <aside className="hidden xl:block xl:sticky xl:top-6 xl:self-start">

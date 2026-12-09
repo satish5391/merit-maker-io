@@ -24,6 +24,10 @@ import { Route as JkssbFaaMockTestRouteImport } from './routes/jkssb-faa-mock-te
 import { Route as JkssbFemaleSupervisorMockTestRouteImport } from './routes/jkssb-female-supervisor-mock-test'
 import { Route as JkssbJkpsiMockTestRouteImport } from './routes/jkssb-jkpsi-mock-test'
 import { Route as JkssbJuniorAssistantMockTestRouteImport } from './routes/jkssb-junior-assistant-mock-test'
+import { Route as JkssbMtsClassIvCutoffEligibilityRouteImport } from './routes/jkssb-mts-class-iv-cutoff-eligibility'
+import { Route as JkssbMtsClassIvMockTestRouteImport } from './routes/jkssb-mts-class-iv-mock-test'
+import { Route as JkssbMtsClassIvPreviousYearQuestionsRouteImport } from './routes/jkssb-mts-class-iv-previous-year-questions'
+import { Route as JkssbMtsClassIvSyllabusRouteImport } from './routes/jkssb-mts-class-iv-syllabus'
 import { Route as JkssbNaibTehsildarMockTestRouteImport } from './routes/jkssb-naib-tehsildar-mock-test'
 import { Route as JkssbPatwariMockTestRouteImport } from './routes/jkssb-patwari-mock-test'
 import { Route as LiveTestsRouteImport } from './routes/live-tests'
@@ -116,6 +120,28 @@ const JkssbJuniorAssistantMockTestRoute =
     path: '/jkssb-junior-assistant-mock-test',
     getParentRoute: () => rootRouteImport,
   } as any)
+const JkssbMtsClassIvCutoffEligibilityRoute =
+  JkssbMtsClassIvCutoffEligibilityRouteImport.update({
+    id: '/jkssb-mts-class-iv-cutoff-eligibility',
+    path: '/jkssb-mts-class-iv-cutoff-eligibility',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkssbMtsClassIvMockTestRoute = JkssbMtsClassIvMockTestRouteImport.update({
+  id: '/jkssb-mts-class-iv-mock-test',
+  path: '/jkssb-mts-class-iv-mock-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JkssbMtsClassIvPreviousYearQuestionsRoute =
+  JkssbMtsClassIvPreviousYearQuestionsRouteImport.update({
+    id: '/jkssb-mts-class-iv-previous-year-questions',
+    path: '/jkssb-mts-class-iv-previous-year-questions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JkssbMtsClassIvSyllabusRoute = JkssbMtsClassIvSyllabusRouteImport.update({
+  id: '/jkssb-mts-class-iv-syllabus',
+  path: '/jkssb-mts-class-iv-syllabus',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JkssbNaibTehsildarMockTestRoute =
   JkssbNaibTehsildarMockTestRouteImport.update({
     id: '/jkssb-naib-tehsildar-mock-test',
@@ -194,6 +220,10 @@ export interface FileRoutesByFullPath {
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
+  '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
+  '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
+  '/jkssb-mts-class-iv-previous-year-questions': typeof JkssbMtsClassIvPreviousYearQuestionsRoute
+  '/jkssb-mts-class-iv-syllabus': typeof JkssbMtsClassIvSyllabusRoute
   '/jkssb-naib-tehsildar-mock-test': typeof JkssbNaibTehsildarMockTestRoute
   '/jkssb-patwari-mock-test': typeof JkssbPatwariMockTestRoute
   '/live-tests': typeof LiveTestsRoute
@@ -223,6 +253,10 @@ export interface FileRoutesByTo {
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
+  '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
+  '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
+  '/jkssb-mts-class-iv-previous-year-questions': typeof JkssbMtsClassIvPreviousYearQuestionsRoute
+  '/jkssb-mts-class-iv-syllabus': typeof JkssbMtsClassIvSyllabusRoute
   '/jkssb-naib-tehsildar-mock-test': typeof JkssbNaibTehsildarMockTestRoute
   '/jkssb-patwari-mock-test': typeof JkssbPatwariMockTestRoute
   '/live-tests': typeof LiveTestsRoute
@@ -253,6 +287,10 @@ export interface FileRoutesById {
   '/jkssb-female-supervisor-mock-test': typeof JkssbFemaleSupervisorMockTestRoute
   '/jkssb-jkpsi-mock-test': typeof JkssbJkpsiMockTestRoute
   '/jkssb-junior-assistant-mock-test': typeof JkssbJuniorAssistantMockTestRoute
+  '/jkssb-mts-class-iv-cutoff-eligibility': typeof JkssbMtsClassIvCutoffEligibilityRoute
+  '/jkssb-mts-class-iv-mock-test': typeof JkssbMtsClassIvMockTestRoute
+  '/jkssb-mts-class-iv-previous-year-questions': typeof JkssbMtsClassIvPreviousYearQuestionsRoute
+  '/jkssb-mts-class-iv-syllabus': typeof JkssbMtsClassIvSyllabusRoute
   '/jkssb-naib-tehsildar-mock-test': typeof JkssbNaibTehsildarMockTestRoute
   '/jkssb-patwari-mock-test': typeof JkssbPatwariMockTestRoute
   '/live-tests': typeof LiveTestsRoute
@@ -284,6 +322,10 @@ export interface FileRouteTypes {
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
     | '/jkssb-junior-assistant-mock-test'
+    | '/jkssb-mts-class-iv-cutoff-eligibility'
+    | '/jkssb-mts-class-iv-mock-test'
+    | '/jkssb-mts-class-iv-previous-year-questions'
+    | '/jkssb-mts-class-iv-syllabus'
     | '/jkssb-naib-tehsildar-mock-test'
     | '/jkssb-patwari-mock-test'
     | '/live-tests'
@@ -313,6 +355,10 @@ export interface FileRouteTypes {
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
     | '/jkssb-junior-assistant-mock-test'
+    | '/jkssb-mts-class-iv-cutoff-eligibility'
+    | '/jkssb-mts-class-iv-mock-test'
+    | '/jkssb-mts-class-iv-previous-year-questions'
+    | '/jkssb-mts-class-iv-syllabus'
     | '/jkssb-naib-tehsildar-mock-test'
     | '/jkssb-patwari-mock-test'
     | '/live-tests'
@@ -342,6 +388,10 @@ export interface FileRouteTypes {
     | '/jkssb-female-supervisor-mock-test'
     | '/jkssb-jkpsi-mock-test'
     | '/jkssb-junior-assistant-mock-test'
+    | '/jkssb-mts-class-iv-cutoff-eligibility'
+    | '/jkssb-mts-class-iv-mock-test'
+    | '/jkssb-mts-class-iv-previous-year-questions'
+    | '/jkssb-mts-class-iv-syllabus'
     | '/jkssb-naib-tehsildar-mock-test'
     | '/jkssb-patwari-mock-test'
     | '/live-tests'
@@ -372,6 +422,10 @@ export interface RootRouteChildren {
   JkssbFemaleSupervisorMockTestRoute: typeof JkssbFemaleSupervisorMockTestRoute
   JkssbJkpsiMockTestRoute: typeof JkssbJkpsiMockTestRoute
   JkssbJuniorAssistantMockTestRoute: typeof JkssbJuniorAssistantMockTestRoute
+  JkssbMtsClassIvCutoffEligibilityRoute: typeof JkssbMtsClassIvCutoffEligibilityRoute
+  JkssbMtsClassIvMockTestRoute: typeof JkssbMtsClassIvMockTestRoute
+  JkssbMtsClassIvPreviousYearQuestionsRoute: typeof JkssbMtsClassIvPreviousYearQuestionsRoute
+  JkssbMtsClassIvSyllabusRoute: typeof JkssbMtsClassIvSyllabusRoute
   JkssbNaibTehsildarMockTestRoute: typeof JkssbNaibTehsildarMockTestRoute
   JkssbPatwariMockTestRoute: typeof JkssbPatwariMockTestRoute
   LiveTestsRoute: typeof LiveTestsRoute
@@ -493,6 +547,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JkssbJuniorAssistantMockTestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jkssb-mts-class-iv-cutoff-eligibility': {
+      id: '/jkssb-mts-class-iv-cutoff-eligibility'
+      path: '/jkssb-mts-class-iv-cutoff-eligibility'
+      fullPath: '/jkssb-mts-class-iv-cutoff-eligibility'
+      preLoaderRoute: typeof JkssbMtsClassIvCutoffEligibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-mts-class-iv-mock-test': {
+      id: '/jkssb-mts-class-iv-mock-test'
+      path: '/jkssb-mts-class-iv-mock-test'
+      fullPath: '/jkssb-mts-class-iv-mock-test'
+      preLoaderRoute: typeof JkssbMtsClassIvMockTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-mts-class-iv-previous-year-questions': {
+      id: '/jkssb-mts-class-iv-previous-year-questions'
+      path: '/jkssb-mts-class-iv-previous-year-questions'
+      fullPath: '/jkssb-mts-class-iv-previous-year-questions'
+      preLoaderRoute: typeof JkssbMtsClassIvPreviousYearQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jkssb-mts-class-iv-syllabus': {
+      id: '/jkssb-mts-class-iv-syllabus'
+      path: '/jkssb-mts-class-iv-syllabus'
+      fullPath: '/jkssb-mts-class-iv-syllabus'
+      preLoaderRoute: typeof JkssbMtsClassIvSyllabusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jkssb-naib-tehsildar-mock-test': {
       id: '/jkssb-naib-tehsildar-mock-test'
       path: '/jkssb-naib-tehsildar-mock-test'
@@ -597,6 +679,11 @@ const rootRouteChildren: RootRouteChildren = {
   JkssbFemaleSupervisorMockTestRoute: JkssbFemaleSupervisorMockTestRoute,
   JkssbJkpsiMockTestRoute: JkssbJkpsiMockTestRoute,
   JkssbJuniorAssistantMockTestRoute: JkssbJuniorAssistantMockTestRoute,
+  JkssbMtsClassIvCutoffEligibilityRoute: JkssbMtsClassIvCutoffEligibilityRoute,
+  JkssbMtsClassIvMockTestRoute: JkssbMtsClassIvMockTestRoute,
+  JkssbMtsClassIvPreviousYearQuestionsRoute:
+    JkssbMtsClassIvPreviousYearQuestionsRoute,
+  JkssbMtsClassIvSyllabusRoute: JkssbMtsClassIvSyllabusRoute,
   JkssbNaibTehsildarMockTestRoute: JkssbNaibTehsildarMockTestRoute,
   JkssbPatwariMockTestRoute: JkssbPatwariMockTestRoute,
   LiveTestsRoute: LiveTestsRoute,
